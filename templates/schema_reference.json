@@ -1,0 +1,56 @@
+{
+    "system_prompt_template": {
+        "description": "Template structure for generating Retell agent system prompts",
+        "sections": [
+            "header",
+            "emergency_definitions",
+            "business_hours_flow",
+            "after_hours_flow",
+            "general_instructions"
+        ],
+        "variables": [
+            "{company_name}",
+            "{business_hours_display}",
+            "{emergency_contact}",
+            "{non_emergency_action}",
+            "{timeout}",
+            "{fallback_action}",
+            "{callback_window}",
+            "{integration_notes}"
+        ],
+        "note": "Templates are defined inline in scripts/prompt_generator.py. This file documents the structure for reference."
+    },
+    "account_memo_schema": {
+        "description": "Required fields for each account memo JSON",
+        "fields": {
+            "account_id": "string - deterministic hash from company name",
+            "company_name": "string - extracted from transcript",
+            "business_hours": {
+                "days": "string - e.g. 'Monday - Friday'",
+                "start": "string - e.g. '8:00 AM'",
+                "end": "string - e.g. '5:00 PM'",
+                "timezone": "string|null - e.g. 'US/Eastern'"
+            },
+            "office_address": "string|null",
+            "services_supported": "list of strings",
+            "emergency_definition": "list of strings",
+            "emergency_routing_rules": {
+                "primary_action": "string|null",
+                "contacts": "list of phone numbers",
+                "fallback": "string|null",
+                "notes": "list of strings"
+            },
+            "non_emergency_routing_rules": "same structure as emergency",
+            "call_transfer_rules": {
+                "timeout_seconds": "int (default: 30)",
+                "max_retries": "int|null",
+                "failure_action": "string|null"
+            },
+            "integration_constraints": "list of strings",
+            "after_hours_flow_summary": "string|null",
+            "office_hours_flow_summary": "string|null",
+            "questions_or_unknowns": "list of strings",
+            "notes": "string"
+        }
+    }
+}
