@@ -1,0 +1,58 @@
+{
+  "company_name": "Unknown Company",
+  "office_address": "918 NW Everett Street, Portland, OR 97209",
+  "after_hours_flow_summary": "a message; text all three numbers with the caller's details",
+  "office_hours_flow_summary": "Transfer to office line; if no answer, take a message",
+  "notes": "Extracted from onboarding call transcript via rule-based parser.",
+  "account_id": "acct_pacificelectricservi_c60d6b",
+  "business_hours": {
+    "days": "Monday - Friday",
+    "start": "8:00 AM",
+    "end": "5:00 PM",
+    "timezone": "US/Pacific"
+  },
+  "services_supported": [
+    "electrical",
+    "hvac"
+  ],
+  "emergency_definition": [
+    "power outage",
+    "electrical fire",
+    "fire",
+    "that"
+  ],
+  "integration_constraints": [
+    "create anything automatically"
+  ],
+  "emergency_routing_rules": {
+    "primary_action": null,
+    "contacts": [],
+    "fallback": "after 60 seconds",
+    "notes": []
+  },
+  "non_emergency_routing_rules": {
+    "primary_action": " text all three numbers with the caller's details",
+    "contacts": [],
+    "fallback": "after 60 seconds",
+    "notes": [
+      "?"
+    ]
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 30,
+    "max_retries": null,
+    "failure_action": null
+  },
+  "questions_or_unknowns": [
+    "Company name still undetermined",
+    "Emergency routing still not defined"
+  ],
+  "_metadata": {
+    "version": "v2",
+    "source_file": "onboarding_pacific_electric.txt",
+    "account_id": "acct_pacificelectricservi_c60d6b",
+    "generated_at": "2026-03-03T21:53:46.060404",
+    "pipeline": "clara-ai-pipeline",
+    "pipeline_version": "1.0.0"
+  }
+}

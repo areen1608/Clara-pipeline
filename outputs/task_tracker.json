@@ -1,0 +1,63 @@
+{
+    "tracker_name": "Clara AI Pipeline - Account Task Tracker",
+    "description": "Tracks account processing status through the pipeline (Asana/project-management alternative).",
+    "created_at": "2026-03-03T00:00:00Z",
+    "tasks": [
+        {
+            "task_id": "TASK-001",
+            "title": "Process Demo Call Transcript",
+            "pipeline": "A",
+            "status": "completed",
+            "assignee": "pipeline_a",
+            "account_id": null,
+            "input_file": null,
+            "outputs": {
+                "account_memo_v1": null,
+                "agent_spec_v1": null
+            },
+            "notes": "Auto-populated during pipeline execution"
+        },
+        {
+            "task_id": "TASK-002",
+            "title": "Process Onboarding Transcript",
+            "pipeline": "B",
+            "status": "pending",
+            "depends_on": "TASK-001",
+            "assignee": "pipeline_b",
+            "account_id": null,
+            "input_file": null,
+            "outputs": {
+                "account_memo_v2": null,
+                "agent_spec_v2": null,
+                "changelog_md": null,
+                "changelog_json": null
+            },
+            "notes": "Auto-populated during pipeline execution"
+        },
+        {
+            "task_id": "TASK-003",
+            "title": "Review Agent Configuration",
+            "pipeline": "manual",
+            "status": "pending",
+            "depends_on": "TASK-002",
+            "assignee": "human_reviewer",
+            "review_checklist": [
+                "Verify company name is correct",
+                "Confirm business hours match onboarding data",
+                "Verify emergency definitions are complete",
+                "Ensure routing rules match client instructions",
+                "Check that questions_or_unknowns is empty or minimal",
+                "Review generated system prompt for quality"
+            ],
+            "notes": "Manual review step before deploying agent to Retell"
+        }
+    ],
+    "statuses": [
+        "pending",
+        "in_progress",
+        "completed",
+        "failed",
+        "needs_review"
+    ],
+    "template_note": "This tracker is automatically updated by main.py during pipeline runs. Each account gets a copy of the task template with real data filled in."
+}

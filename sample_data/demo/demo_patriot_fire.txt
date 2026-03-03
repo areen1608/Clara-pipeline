@@ -1,0 +1,41 @@
+Agent: Thank you for calling. This is Clara. I'm an AI assistant. How can I help you today?
+
+Client: Hi, this is Mark from Patriot Fire Protection. We're a fire protection company based out of Charlotte, North Carolina. We've been looking at your AI answering service.
+
+Agent: Welcome, Mark! I'd love to learn more about Patriot Fire Protection and how we might be able to help. Could you tell me a bit about your current call handling challenges?
+
+Client: Sure. So we handle fire protection services — sprinkler systems, fire alarms, fire extinguisher inspections, all of that. We service commercial buildings mostly. Our biggest problem is after-hours calls. We get a lot of emergency calls at night, especially for sprinkler leaks and fire alarm activations.
+
+Agent: That makes sense. Fire protection emergencies can happen at any time. How are you currently handling those after-hours calls?
+
+Client: Right now we have an answering service, but they mess up the routing half the time. Emergency calls get treated as regular messages, and sometimes regular calls get escalated unnecessarily. It's causing a lot of frustration.
+
+Agent: I understand. Let me ask you — what would you consider an emergency for your business? What types of calls should be escalated immediately?
+
+Client: Definitely anything involving a sprinkler leak, fire alarm going off, or any kind of fire suppression system failure. Those need to go directly to our on-call technician right away. Oh, and if someone reports water damage from a sprinkler system, that's an emergency too.
+
+Agent: Got it. And for non-emergency calls — things like scheduling inspections or routine service requests — how would you like those handled?
+
+Client: Those can just be collected as messages. Get the caller's name, number, and what they need, and we'll call them back during business hours.
+
+Agent: Perfect. And what are your business hours currently?
+
+Client: We're open Monday through Friday, 7:30 AM to 5 PM, Eastern time.
+
+Agent: Thank you. And do you have a specific number or phone tree for emergency escalation?
+
+Client: Yeah, we have an on-call rotation. The main dispatch number is 704-555-0192. That rings through to whoever is on call that night.
+
+Agent: Great. And if the transfer to that number doesn't go through — say nobody picks up — what should we do?
+
+Client: Hmm, good question. I'd say try once more, and if still no answer, take the caller's information and text the dispatch number with the details. Make sure you tell the caller someone will call them back within 30 minutes.
+
+Agent: Understood. Is there anything specific about how you'd want us to greet callers or represent your company?
+
+Client: Just be professional. Something like "Patriot Fire Protection, how can I help you?" Keep it simple.
+
+Agent: Perfect. This gives me a really good picture of what you need. Is there anything else you'd like to discuss?
+
+Client: No, I think that covers the basics. We're definitely interested.
+
+Agent: Wonderful. Thank you for your time, Mark. We'll follow up with next steps.

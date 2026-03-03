@@ -1,0 +1,2 @@
+# Clara AI Pipeline - Zero Cost Dependencies
+# All standard library - no external packages required

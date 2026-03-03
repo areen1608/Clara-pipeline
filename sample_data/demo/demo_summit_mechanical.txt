@@ -1,0 +1,37 @@
+Agent: Thank you for calling. This is Clara, an AI assistant. How can I help you?
+
+Client: Hey, I'm Sarah from Summit Mechanical Services. We're an HVAC and plumbing company in Denver.
+
+Agent: Hi Sarah! Welcome. Tell me about Summit Mechanical and what you're looking for.
+
+Client: We do heating, cooling, plumbing, and general facility maintenance for commercial properties. We've got about 15 techs in the field daily. Our office is at 2250 Blake Street, Denver, CO 80205.
+
+Agent: Got it. What are the main challenges with your current phone setup?
+
+Client: The phones are killing us. During business hours we've got two people answering, but they can barely keep up. After hours, calls go to voicemail and we lose a lot of business. The emergency calls are the worst — we had a situation where a building had no heat in January and nobody got the message until morning.
+
+Agent: That's definitely a problem. What would you define as an emergency for your company?
+
+Client: No heat in winter is definitely an emergency. Also gas leaks, burst pipes, flooding from plumbing issues, and any kind of carbon monoxide alarm. Those all need immediate attention.
+
+Agent: And how would you like emergency calls routed?
+
+Client: We have an on-call manager. Their number changes weekly but we could update it in your system. For now let's say the dispatch line is 303-555-0847.
+
+Agent: Understood. What about during business hours — how should calls flow?
+
+Client: During business hours, Monday through Friday, 7 AM to 6 PM Mountain time, just try to transfer to our main office line. If nobody picks up after 45 seconds, take a message.
+
+Agent: And for non-emergency after-hours calls?
+
+Client: Just take a message with their name, number, address, and what they need. Tell them we'll call back first thing in the morning.
+
+Agent: Makes sense. Do you use any specific software for job management?
+
+Client: We use ServiceTrade for dispatching and job tracking. But honestly, I don't want your system creating jobs directly in ServiceTrade. We've had bad experiences with automated entries messing up our schedule. Just collect the information and we'll handle the dispatch ourselves.
+
+Agent: That's a very clear constraint. Anything else I should know?
+
+Client: I think that covers it. We're excited to try this out.
+
+Agent: Great talking with you, Sarah. We'll be in touch with next steps.

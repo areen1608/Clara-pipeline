@@ -1,0 +1,151 @@
+{
+  "tracker_name": "Clara AI Pipeline - Account Task Tracker",
+  "run_timestamp": "2026-03-03T21:53:45.804419",
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "Demo Call -> v1 Agent: acct_evergreenfacilityser_bb06ea",
+      "pipeline": "A",
+      "status": "completed",
+      "account_id": "acct_evergreenfacilityser_bb06ea"
+    },
+    {
+      "task_id": "TASK-002",
+      "title": "Demo Call -> v1 Agent: acct_guardianalarmsystems_867baf",
+      "pipeline": "A",
+      "status": "completed",
+      "account_id": "acct_guardianalarmsystems_867baf"
+    },
+    {
+      "task_id": "TASK-003",
+      "title": "Demo Call -> v1 Agent: acct_pacificelectricservi_c60d6b",
+      "pipeline": "A",
+      "status": "completed",
+      "account_id": "acct_pacificelectricservi_c60d6b"
+    },
+    {
+      "task_id": "TASK-004",
+      "title": "Demo Call -> v1 Agent: acct_patriotfireprotectio_76ff1f",
+      "pipeline": "A",
+      "status": "completed",
+      "account_id": "acct_patriotfireprotectio_76ff1f"
+    },
+    {
+      "task_id": "TASK-005",
+      "title": "Demo Call -> v1 Agent: acct_summitmechanicalserv_21f995",
+      "pipeline": "A",
+      "status": "completed",
+      "account_id": "acct_summitmechanicalserv_21f995"
+    },
+    {
+      "task_id": "TASK-006",
+      "title": "Onboarding -> v2 Agent: acct_evergreenfacilityser_bb06ea",
+      "pipeline": "B",
+      "status": "completed",
+      "account_id": "acct_evergreenfacilityser_bb06ea",
+      "changes_count": 6
+    },
+    {
+      "task_id": "TASK-007",
+      "title": "Review Agent Config: acct_evergreenfacilityser_bb06ea",
+      "pipeline": "review",
+      "status": "needs_review",
+      "account_id": "acct_evergreenfacilityser_bb06ea",
+      "review_checklist": [
+        "Verify company name",
+        "Confirm business hours",
+        "Verify emergency definitions",
+        "Check routing rules",
+        "Review system prompt quality"
+      ]
+    },
+    {
+      "task_id": "TASK-008",
+      "title": "Onboarding -> v2 Agent: acct_guardianalarmsystems_867baf",
+      "pipeline": "B",
+      "status": "completed",
+      "account_id": "acct_guardianalarmsystems_867baf",
+      "changes_count": 10
+    },
+    {
+      "task_id": "TASK-009",
+      "title": "Review Agent Config: acct_guardianalarmsystems_867baf",
+      "pipeline": "review",
+      "status": "needs_review",
+      "account_id": "acct_guardianalarmsystems_867baf",
+      "review_checklist": [
+        "Verify company name",
+        "Confirm business hours",
+        "Verify emergency definitions",
+        "Check routing rules",
+        "Review system prompt quality"
+      ]
+    },
+    {
+      "task_id": "TASK-010",
+      "title": "Onboarding -> v2 Agent: acct_pacificelectricservi_c60d6b",
+      "pipeline": "B",
+      "status": "completed",
+      "account_id": "acct_pacificelectricservi_c60d6b",
+      "changes_count": 9
+    },
+    {
+      "task_id": "TASK-011",
+      "title": "Review Agent Config: acct_pacificelectricservi_c60d6b",
+      "pipeline": "review",
+      "status": "needs_review",
+      "account_id": "acct_pacificelectricservi_c60d6b",
+      "review_checklist": [
+        "Verify company name",
+        "Confirm business hours",
+        "Verify emergency definitions",
+        "Check routing rules",
+        "Review system prompt quality"
+      ]
+    },
+    {
+      "task_id": "TASK-012",
+      "title": "Onboarding -> v2 Agent: acct_patriotfireprotectio_76ff1f",
+      "pipeline": "B",
+      "status": "completed",
+      "account_id": "acct_patriotfireprotectio_76ff1f",
+      "changes_count": 10
+    },
+    {
+      "task_id": "TASK-013",
+      "title": "Review Agent Config: acct_patriotfireprotectio_76ff1f",
+      "pipeline": "review",
+      "status": "needs_review",
+      "account_id": "acct_patriotfireprotectio_76ff1f",
+      "review_checklist": [
+        "Verify company name",
+        "Confirm business hours",
+        "Verify emergency definitions",
+        "Check routing rules",
+        "Review system prompt quality"
+      ]
+    },
+    {
+      "task_id": "TASK-014",
+      "title": "Onboarding -> v2 Agent: acct_summitmechanicalserv_21f995",
+      "pipeline": "B",
+      "status": "completed",
+      "account_id": "acct_summitmechanicalserv_21f995",
+      "changes_count": 10
+    },
+    {
+      "task_id": "TASK-015",
+      "title": "Review Agent Config: acct_summitmechanicalserv_21f995",
+      "pipeline": "review",
+      "status": "needs_review",
+      "account_id": "acct_summitmechanicalserv_21f995",
+      "review_checklist": [
+        "Verify company name",
+        "Confirm business hours",
+        "Verify emergency definitions",
+        "Check routing rules",
+        "Review system prompt quality"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+Agent: Hi, this is Clara. Thanks for calling. How can I help?
+
+Client: Hey, I'm Lisa Chen from Pacific Electric Services. We're an electrical contractor in Portland, Oregon.
+
+Agent: Hi Lisa! Tell me about Pacific Electric.
+
+Client: We do commercial electrical work — panel upgrades, generator installations, lighting retrofits, and emergency electrical repairs. We also handle some industrial work. Our office is at 918 NW Everett Street, Portland, OR 97209.
+
+Agent: What challenges are you facing with call handling?
+
+Client: Honestly, it's mostly the after-hours stuff. During the day we have a receptionist, but she leaves at 5. After that, calls either go to voicemail or ring through to the owner's cell phone, which he hates. We need a professional way to handle those evening and weekend calls.
+
+Agent: What counts as an emergency for Pacific Electric?
+
+Client: Power outages at a commercial building, any kind of electrical fire or burning smell, exposed wiring, a generator failure during a power outage — those are all emergencies. Basically anything life-safety related or that could cause property damage.
+
+Agent: How should emergency calls be routed?
+
+Client: Call our emergency pager at 503-555-0756. If that doesn't get answered within 60 seconds, try the owner Dave directly at 503-555-0199.
+
+Agent: And non-emergency calls?
+
+Client: Take a message. Name, number, what they need, and the job site address if they have one. We'll follow up next business day.
+
+Agent: What are your business hours?
+
+Client: Monday through Friday, 8 AM to 5 PM Pacific time. We don't work weekends unless it's an emergency.
+
+Agent: Any software or systems I should know about?
+
+Client: Nope, we're pretty low-tech on the office side. Just pen and paper and email basically.
+
+Agent: Got it. Anything else?
+
+Client: I think that's it. Let's give this a try.
+
+Agent: Sounds great, Lisa. We'll set everything up and get back to you.

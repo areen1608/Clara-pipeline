@@ -1,0 +1,72 @@
+{
+  "account_id": "acct_evergreenfacilityser_bb06ea",
+  "company_name": "Unknown Company",
+  "timestamp": "2026-03-03T21:53:45.937684",
+  "transition": "v1 -> v2",
+  "total_changes": 6,
+  "changes": [
+    {
+      "field": "company_name",
+      "change_type": "modified",
+      "old_value": "Evergreen Facility Services",
+      "new_value": "Unknown Company",
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "emergency_definition",
+      "change_type": "modified",
+      "old_value": [
+        "gas leak",
+        "no heat",
+        "power outage",
+        "life safety",
+        "fire",
+        "flood"
+      ],
+      "new_value": [
+        "gas leak",
+        "no heat",
+        "power outage",
+        "life safety",
+        "fire",
+        "flood",
+        "flooding, gas leaks, elevator entrapment, no heat below freezing, power outages, and fire-related issues"
+      ],
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "emergency_routing_rules.primary_action",
+      "change_type": "modified",
+      "old_value": "our dispatch at 206-555-0438",
+      "new_value": "dispatch",
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "non_emergency_routing_rules.primary_action",
+      "change_type": "modified",
+      "old_value": "and mark it as urgent",
+      "new_value": " mark urgent, and text the number",
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "notes",
+      "change_type": "modified",
+      "old_value": "Extracted from demo call transcript via rule-based parser.",
+      "new_value": "Extracted from onboarding call transcript via rule-based parser.",
+      "reason": "Updated based on new information"
+    },
+    {
+      "field": "questions_or_unknowns",
+      "change_type": "modified",
+      "old_value": [
+        "Office address not provided",
+        "Transfer timeout not explicitly stated (using 30s default)"
+      ],
+      "new_value": [
+        "Company name still undetermined",
+        "Office address not provided"
+      ],
+      "reason": "Updated with confirmed information from onboarding"
+    }
+  ]
+}

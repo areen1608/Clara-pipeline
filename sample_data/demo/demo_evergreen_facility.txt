@@ -1,0 +1,39 @@
+Agent: Thank you for calling. I'm Clara, an AI assistant. How can I help you?
+
+Client: Hi, I'm Tom Rodriguez from Evergreen Facility Services. We do building maintenance and facility management in Seattle.
+
+Agent: Welcome Tom! What does Evergreen Facility Services handle?
+
+Client: We're a full-service facility maintenance company. We handle HVAC maintenance, plumbing, electrical, janitorial, and general building maintenance. We manage about 30 commercial properties in the greater Seattle area.
+
+Agent: That's a significant operation. What's your biggest pain point with calls?
+
+Client: Volume. We get calls from tenants, property managers, and building owners all day long. Everything from "the toilet is clogged" to "the roof is leaking and flooding the server room." We need a way to triage and route these calls efficiently.
+
+Agent: That's a great use case. How do you define emergencies?
+
+Client: Anything that threatens life safety or could cause major property damage. So — flooding, gas leaks, elevator entrapment, no heat when it's below freezing, power outage in a building, fire-related issues. Those need immediate dispatch.
+
+Agent: And the non-emergency stuff?
+
+Client: Regular maintenance requests — broken fixtures, minor plumbing issues, light bulbs, that kind of thing — those can be collected as work orders. Just get the building name, suite number, contact name and number, and a description.
+
+Agent: What are your operating hours?
+
+Client: We're 24/7 actually, but our office staff is only here Monday through Friday, 6 AM to 4:30 PM Pacific time. After office hours, emergency calls should go to our dispatch at 206-555-0438.
+
+Agent: Got it. And if dispatch doesn't answer?
+
+Client: After 30 seconds, take a message and mark it as urgent. Also send a text to the dispatch number. We have an agreement with our techs that they need to respond to texts within 10 minutes.
+
+Agent: Any specific systems you use?
+
+Client: We use a property management software but it's internal. Don't need any integration. Just collect the info and we'll enter it ourselves.
+
+Agent: Perfect. Anything else I should know?
+
+Client: One thing — when callers identify their building, we need that captured accurately. Building name and address if possible. That's critical for us to dispatch the right tech since we have different crews for different buildings.
+
+Agent: Absolutely noted. Thank you, Tom. We'll be in touch shortly.
+
+Client: Thanks, appreciate it.

@@ -1,0 +1,39 @@
+Agent: Hi Sarah, let's get Summit Mechanical Services fully configured. I have your demo information — let me verify and fill in any gaps.
+
+Client: Sure, let's do it.
+
+Agent: Business hours — we have Monday through Friday, 7 AM to 6 PM Mountain time. Correct?
+
+Client: Yes, that's right. But I want to add that we do have a half day on Saturday during winter months — November through March. Saturday hours would be 8 AM to noon Mountain time for emergency service requests only.
+
+Agent: Good to know. And your address is 2250 Blake Street, Denver, CO 80205?
+
+Client: That's correct.
+
+Agent: For emergencies, we have: no heat in winter, gas leaks, burst pipes, flooding from plumbing, and carbon monoxide alarms. Anything to add?
+
+Client: Add "sewer backup" to that list. We had a major one last week and it definitely needs to be treated as an emergency. Also, loss of air conditioning in a data center or medical facility should be treated as an emergency regardless of season.
+
+Agent: Smart. For emergency routing, we have your dispatch at 303-555-0847. Is that still correct?
+
+Client: Yes, but I want to clarify the protocol. Between 6 PM and 10 PM, try the dispatch line first. After 10 PM, call our night manager directly at 303-555-0912. The night manager handles all calls from 10 PM to 6 AM.
+
+Agent: Got it — split routing based on time. And transfer timeout?
+
+Client: Keep the 45-second timeout. If dispatch or night manager doesn't answer, take a message and text the number you tried plus our general manager at 303-555-0800. Tell the caller we'll have someone call back within 15 minutes for emergencies.
+
+Agent: For non-emergency calls?
+
+Client: Same as before — take a message during office hours if nobody picks up, or after hours just collect the info. One addition: if someone calls about a preventive maintenance visit, ask them for their contract number if they have it. That helps us prioritize.
+
+Agent: The ServiceTrade constraint — never create jobs automatically in ServiceTrade. Still applies?
+
+Client: Absolutely. That's a hard rule. We had a disaster with automated entries last year. Never again. Just collect the information and our dispatch team enters it manually.
+
+Agent: Anything else?
+
+Client: I think that covers it. Oh wait — one more thing. If a caller says they're from one of our property management partner companies — Greystar or CBRE — those calls should always be transferred directly to our commercial team at 303-555-0855, regardless of whether it's business hours or not.
+
+Agent: Excellent detail. We'll prioritize those callers. Thanks, Sarah!
+
+Client: Thank you!

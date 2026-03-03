@@ -1,0 +1,207 @@
+{
+    "name": "Clara AI - Onboarding Automation Pipeline",
+    "nodes": [
+        {
+            "parameters": {
+                "path": "clara-pipeline",
+                "httpMethod": "POST",
+                "responseMode": "onLastNode",
+                "options": {}
+            },
+            "id": "trigger-1",
+            "name": "Webhook Trigger",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ],
+            "notes": "Receives transcript file path and call_type (demo/onboarding)"
+        },
+        {
+            "parameters": {
+                "functionCode": "// Read transcript file from input path\nconst fs = require('fs');\nconst filePath = $input.all()[0].json.transcript_path;\nconst callType = $input.all()[0].json.call_type || 'demo';\n\nconst content = fs.readFileSync(filePath, 'utf8');\n\nreturn [{ json: { transcript: content, call_type: callType, file_path: filePath } }];"
+            },
+            "id": "read-file-1",
+            "name": "Read Transcript File",
+            "type": "n8n-nodes-base.function",
+            "typeVersion": 1,
+            "position": [
+                470,
+                300
+            ],
+            "notes": "Reads the transcript file content"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "string": [
+                        {
+                            "value1": "={{$json.call_type}}",
+                            "operation": "equals",
+                            "value2": "demo"
+                        }
+                    ]
+                }
+            },
+            "id": "router-1",
+            "name": "Route by Call Type",
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 1,
+            "position": [
+                690,
+                300
+            ],
+            "notes": "Routes to Pipeline A (demo) or Pipeline B (onboarding)"
+        },
+        {
+            "parameters": {
+                "command": "cd {{$env.PIPELINE_DIR}} && python scripts/main.py --demo --input-dir {{$json.input_dir}}"
+            },
+            "id": "pipeline-a-1",
+            "name": "Pipeline A: Demo → v1",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                910,
+                200
+            ],
+            "notes": "Runs Pipeline A to extract data and generate v1 agent config"
+        },
+        {
+            "parameters": {
+                "command": "cd {{$env.PIPELINE_DIR}} && python scripts/main.py --onboarding --input-dir {{$json.input_dir}}"
+            },
+            "id": "pipeline-b-1",
+            "name": "Pipeline B: Onboarding → v2",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                910,
+                400
+            ],
+            "notes": "Runs Pipeline B to merge onboarding data and produce v2"
+        },
+        {
+            "parameters": {
+                "functionCode": "// Parse pipeline output and prepare response\nconst stdout = $input.all()[0].json.stdout;\nconst stderr = $input.all()[0].json.stderr;\n\nreturn [{\n  json: {\n    status: stderr ? 'error' : 'success',\n    output: stdout,\n    errors: stderr || null,\n    timestamp: new Date().toISOString()\n  }\n}];"
+            },
+            "id": "parse-output-1",
+            "name": "Parse Pipeline Output",
+            "type": "n8n-nodes-base.function",
+            "typeVersion": 1,
+            "position": [
+                1130,
+                300
+            ],
+            "notes": "Parses the CLI output and formats the response"
+        },
+        {
+            "parameters": {
+                "respondWith": "json",
+                "responseBody": "={{$json}}"
+            },
+            "id": "respond-1",
+            "name": "Respond to Webhook",
+            "type": "n8n-nodes-base.respondToWebhook",
+            "typeVersion": 1,
+            "position": [
+                1350,
+                300
+            ],
+            "notes": "Returns pipeline results to the caller"
+        }
+    ],
+    "connections": {
+        "Webhook Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Read Transcript File",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Read Transcript File": {
+            "main": [
+                [
+                    {
+                        "node": "Route by Call Type",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Route by Call Type": {
+            "main": [
+                [
+                    {
+                        "node": "Pipeline A: Demo → v1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Pipeline B: Onboarding → v2",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Pipeline A: Demo → v1": {
+            "main": [
+                [
+                    {
+                        "node": "Parse Pipeline Output",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Pipeline B: Onboarding → v2": {
+            "main": [
+                [
+                    {
+                        "node": "Parse Pipeline Output",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Parse Pipeline Output": {
+            "main": [
+                [
+                    {
+                        "node": "Respond to Webhook",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "meta": {
+        "instanceId": "clara-pipeline-local"
+    },
+    "tags": [
+        {
+            "name": "clara-ai"
+        },
+        {
+            "name": "automation"
+        },
+        {
+            "name": "onboarding"
+        }
+    ]
+}

@@ -1,0 +1,89 @@
+{
+  "account_id": "acct_pacificelectricservi_c60d6b",
+  "company_name": "Unknown Company",
+  "timestamp": "2026-03-03T21:53:46.062196",
+  "transition": "v1 -> v2",
+  "total_changes": 9,
+  "changes": [
+    {
+      "field": "after_hours_flow_summary",
+      "change_type": "modified",
+      "old_value": "a message",
+      "new_value": "a message; text all three numbers with the caller's details",
+      "reason": "Business hours confirmed/updated during onboarding"
+    },
+    {
+      "field": "company_name",
+      "change_type": "modified",
+      "old_value": "Pacific Electric Services",
+      "new_value": "Unknown Company",
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "emergency_definition",
+      "change_type": "modified",
+      "old_value": [
+        "power outage",
+        "electrical fire",
+        "fire"
+      ],
+      "new_value": [
+        "power outage",
+        "electrical fire",
+        "fire",
+        "that"
+      ],
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "emergency_routing_rules.fallback",
+      "change_type": "modified",
+      "old_value": null,
+      "new_value": "after 60 seconds",
+      "reason": "Previously unknown, now confirmed during onboarding"
+    },
+    {
+      "field": "integration_constraints",
+      "change_type": "modified",
+      "old_value": [],
+      "new_value": [
+        "create anything automatically"
+      ],
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "non_emergency_routing_rules.fallback",
+      "change_type": "modified",
+      "old_value": null,
+      "new_value": "after 60 seconds",
+      "reason": "Previously unknown, now confirmed during onboarding"
+    },
+    {
+      "field": "non_emergency_routing_rules.primary_action",
+      "change_type": "modified",
+      "old_value": " Name, number, what they need, and the job site address if they have one",
+      "new_value": " text all three numbers with the caller's details",
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "notes",
+      "change_type": "modified",
+      "old_value": "Extracted from demo call transcript via rule-based parser.",
+      "new_value": "Extracted from onboarding call transcript via rule-based parser.",
+      "reason": "Updated based on new information"
+    },
+    {
+      "field": "questions_or_unknowns",
+      "change_type": "modified",
+      "old_value": [
+        "Emergency routing/escalation path not specified",
+        "Transfer timeout not explicitly stated (using 30s default)"
+      ],
+      "new_value": [
+        "Company name still undetermined",
+        "Emergency routing still not defined"
+      ],
+      "reason": "Updated with confirmed information from onboarding"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+Agent: James, welcome to the onboarding for Guardian Alarm Systems. Let's finalize your agent configuration.
+
+Client: Great, let's get through this.
+
+Agent: Business hours — we have Monday through Saturday. Monday through Friday 8 AM to 6 PM, and Saturday 8 AM to noon. All Eastern time. Still accurate?
+
+Client: Almost. We actually extended our Friday hours. Friday is now 8 AM to 8 PM because that's when a lot of residential install appointments happen. Everything else is correct.
+
+Agent: Got it. Emergency definition — active alarm events, fire alarm panels showing trouble or supervisory signals. Anything to add?
+
+Client: Yes. Add "a customer reporting that their alarm system is completely offline or not communicating with our monitoring center." That's a critical situation because they're unprotected. Also, if someone calls about a break-in that just happened, even if the alarm didn't go off, treat that as an emergency and get them to call 911 first, then connect them to our dispatch.
+
+Agent: Important safety protocol. Your dispatch is at 404-555-0321, 24/7. Confirmed?
+
+Client: Yes, confirmed. And let me add a backup number — 404-555-0322. That's our secondary dispatch line. If the primary is busy or doesn't answer in 20 seconds, try the secondary.
+
+Agent: The transfer timeout was 20 seconds with two retries. Still good?
+
+Client: Make it 25 seconds. And if both attempts fail, take a message and also email dispatch@guardianalarm.com with the caller's details. Tell the caller we'll have someone call back within 10 minutes.
+
+Agent: For non-emergency calls, you mentioned collecting messages and asking for permit numbers for false alarm reports. Anything to update?
+
+Client: The permit number thing is important — please emphasize that. Also for non-emergency calls, if someone wants to add a new zone or sensor to their system, ask them to also provide their alarm panel model if they know it. And for scheduling, ask if they prefer morning or afternoon appointments.
+
+Agent: Do you have an office address for reference?
+
+Client: 1400 Peachtree Street NE, Suite 200, Atlanta, GA 30309.
+
+Agent: Any software integrations or constraints?
+
+Client: We use Alarm.com for monitoring and SedonaOffice for our business management. Don't create anything in either system automatically. Just pass us the information.
+
+Agent: Perfect. Anything else, James?
+
+Client: No, I think we're thorough. Thanks!
+
+Agent: Thank you! Your agent will be ready soon.

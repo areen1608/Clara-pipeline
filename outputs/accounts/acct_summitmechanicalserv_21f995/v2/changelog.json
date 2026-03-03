@@ -1,0 +1,96 @@
+{
+  "account_id": "acct_summitmechanicalserv_21f995",
+  "company_name": "Unknown Company",
+  "timestamp": "2026-03-03T21:53:46.189668",
+  "transition": "v1 -> v2",
+  "total_changes": 10,
+  "changes": [
+    {
+      "field": "after_hours_flow_summary",
+      "change_type": "modified",
+      "old_value": "calls go to voicemail and we lose a lot of business; a message with their name, number, address, and what they need",
+      "new_value": "collect the info",
+      "reason": "Business hours confirmed/updated during onboarding"
+    },
+    {
+      "field": "call_transfer_rules.failure_action",
+      "change_type": "modified",
+      "old_value": "after 45 seconds, take a message",
+      "new_value": "or after hours just collect the info",
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "company_name",
+      "change_type": "modified",
+      "old_value": "Summit Mechanical Services",
+      "new_value": "Unknown Company",
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "emergency_routing_rules.fallback",
+      "change_type": "modified",
+      "old_value": null,
+      "new_value": "\" to that list",
+      "reason": "Previously unknown, now confirmed during onboarding"
+    },
+    {
+      "field": "integration_constraints",
+      "change_type": "modified",
+      "old_value": [
+        "want your system creating jobs directly in ServiceTrade",
+        "for dispatching and job tracking",
+        " We've had bad experiences with automated entries messing up our schedule"
+      ],
+      "new_value": [
+        "want your system creating jobs directly in ServiceTrade",
+        "for dispatching and job tracking",
+        " We've had bad experiences with automated entries messing up our schedule",
+        "create jobs automatically in ServiceTrade. Still applies?",
+        "constraint — never create jobs automatically in ServiceTrade",
+        "create jobs automatically in ServiceTrade"
+      ],
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "non_emergency_routing_rules.fallback",
+      "change_type": "modified",
+      "old_value": null,
+      "new_value": "\" to that list",
+      "reason": "Previously unknown, now confirmed during onboarding"
+    },
+    {
+      "field": "non_emergency_routing_rules.primary_action",
+      "change_type": "modified",
+      "old_value": "with their name, number, address, and what they need",
+      "new_value": "and text the number you tried plus our general manager at 303-555-0800",
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "notes",
+      "change_type": "modified",
+      "old_value": "Extracted from demo call transcript via rule-based parser.",
+      "new_value": "Extracted from onboarding call transcript via rule-based parser.",
+      "reason": "Updated based on new information"
+    },
+    {
+      "field": "office_hours_flow_summary",
+      "change_type": "modified",
+      "old_value": "we've got two people answering, but they can barely keep up; Monday through Friday, 7 AM to 6 PM Mountain time, just try to transfer to our main office line; our main office line",
+      "new_value": "if nobody picks up, or after hours just collect the info",
+      "reason": "Business hours confirmed/updated during onboarding"
+    },
+    {
+      "field": "questions_or_unknowns",
+      "change_type": "modified",
+      "old_value": [
+        "Emergency routing/escalation path not specified",
+        "Transfer timeout not explicitly stated (using 30s default)"
+      ],
+      "new_value": [
+        "Company name still undetermined",
+        "Emergency routing still not defined"
+      ],
+      "reason": "Updated with confirmed information from onboarding"
+    }
+  ]
+}

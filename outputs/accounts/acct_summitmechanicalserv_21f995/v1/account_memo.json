@@ -1,0 +1,61 @@
+{
+  "account_id": "acct_summitmechanicalserv_21f995",
+  "company_name": "Summit Mechanical Services",
+  "business_hours": {
+    "days": "Monday - Friday",
+    "start": "7:00 AM",
+    "end": "6:00 PM",
+    "timezone": "US/Mountain"
+  },
+  "office_address": "2250 Blake Street, Denver, CO 80205",
+  "services_supported": [
+    "alarm",
+    "hvac",
+    "plumbing",
+    "maintenance"
+  ],
+  "emergency_definition": [
+    "gas leak",
+    "carbon monoxide",
+    "no heat",
+    "burst pipe",
+    "flood"
+  ],
+  "emergency_routing_rules": {
+    "primary_action": null,
+    "contacts": [],
+    "fallback": null,
+    "notes": []
+  },
+  "non_emergency_routing_rules": {
+    "primary_action": "with their name, number, address, and what they need",
+    "contacts": [],
+    "fallback": null,
+    "notes": []
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 30,
+    "max_retries": null,
+    "failure_action": "after 45 seconds, take a message"
+  },
+  "integration_constraints": [
+    "want your system creating jobs directly in ServiceTrade",
+    "for dispatching and job tracking",
+    " We've had bad experiences with automated entries messing up our schedule"
+  ],
+  "after_hours_flow_summary": "calls go to voicemail and we lose a lot of business; a message with their name, number, address, and what they need",
+  "office_hours_flow_summary": "we've got two people answering, but they can barely keep up; Monday through Friday, 7 AM to 6 PM Mountain time, just try to transfer to our main office line; our main office line",
+  "questions_or_unknowns": [
+    "Emergency routing/escalation path not specified",
+    "Transfer timeout not explicitly stated (using 30s default)"
+  ],
+  "notes": "Extracted from demo call transcript via rule-based parser.",
+  "_metadata": {
+    "version": "v1",
+    "source_file": "demo_summit_mechanical.txt",
+    "account_id": "acct_summitmechanicalserv_21f995",
+    "generated_at": "2026-03-03T21:53:45.895180",
+    "pipeline": "clara-ai-pipeline",
+    "pipeline_version": "1.0.0"
+  }
+}

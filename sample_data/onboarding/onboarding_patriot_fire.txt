@@ -1,0 +1,43 @@
+Agent: Hi Mark, welcome to your onboarding session for Patriot Fire Protection. Let's make sure we have everything set up correctly. I have your info from our demo call — let me confirm a few things.
+
+Client: Sounds good.
+
+Agent: First, your business hours — we have Monday through Friday, 7:30 AM to 5 PM Eastern. Is that still correct?
+
+Client: Actually, we changed our hours recently. We now open at 7 AM instead of 7:30, and we close at 4:30 PM on Fridays. So Monday through Thursday is 7 AM to 5 PM, and Friday is 7 AM to 4:30 PM. All Eastern time.
+
+Agent: Got it, I'll update that. And your office address?
+
+Client: 540 Dowd Street, Charlotte, NC 28208.
+
+Agent: Perfect. Now for emergency handling — we have sprinkler leaks, fire alarm activations, fire suppression system failures, and water damage from sprinklers as your emergency triggers. Anything to add or change?
+
+Client: Yeah, add smoke detector activation to that list. Also, if a customer reports that their fire suppression system inspection is overdue by more than 30 days, treat that as urgent — not quite emergency level, but definitely prioritize it.
+
+Agent: Noted. And for emergency routing, we have dispatching to 704-555-0192. Is that still your on-call number?
+
+Client: Actually, we now have a phone tree. Try 704-555-0192 first — that's still the main dispatch. If no answer after 45 seconds, try the backup at 704-555-0288. That's our senior tech Mike's direct line. If neither answers, take a message and send a text to both numbers.
+
+Agent: Great, and what should we tell the caller if neither picks up?
+
+Client: Tell them we've notified our on-call team and someone will call them back within 20 minutes. Get their name, number, the property address, and a description of the emergency.
+
+Agent: Understood. For non-emergency calls during business hours, should we still try to transfer to your main office?
+
+Client: Yes, try to transfer to our main line at 704-555-0100. If no one picks up after 30 seconds, take a message.
+
+Agent: And non-emergency after-hours calls?
+
+Client: Just take a message with details. We'll call back next business day.
+
+Agent: Do you use any specific software or have any integration constraints?
+
+Client: We use FieldEdge for our dispatching. The same rule applies — don't have Clara create entries in FieldEdge. Just collect the information and we'll handle it from our end.
+
+Agent: One last thing — any special greeting or way you want calls answered?
+
+Client: "Thank you for calling Patriot Fire Protection. How may I help you?" Keep it simple and professional.
+
+Agent: Perfect. I think we're all set, Mark. We'll have your agent configured and ready within 24 hours.
+
+Client: Great, thanks!

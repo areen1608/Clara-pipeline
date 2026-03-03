@@ -1,0 +1,65 @@
+{
+  "company_name": "Patriot Fire Protection",
+  "office_address": "540 Dowd Street, Charlotte, NC 28208",
+  "after_hours_flow_summary": "a message with details",
+  "office_hours_flow_summary": "our main line at 704-555-0100",
+  "notes": "Extracted from onboarding call transcript via rule-based parser.",
+  "account_id": "acct_patriotfireprotectio_76ff1f",
+  "business_hours": {
+    "days": "Monday - Friday",
+    "start": "7:30 AM",
+    "end": "5:00 PM",
+    "timezone": "US/Eastern"
+  },
+  "services_supported": [
+    "fire_protection",
+    "sprinkler",
+    "alarm",
+    "hvac",
+    "inspection"
+  ],
+  "emergency_definition": [
+    "sprinkler leak",
+    "fire alarm",
+    "alarm going off",
+    "water damage",
+    "fire",
+    "someone reports water damage from a sprinkler system",
+    "smoke",
+    "that"
+  ],
+  "integration_constraints": [],
+  "emergency_routing_rules": {
+    "primary_action": null,
+    "contacts": [
+      "704-555-0192"
+    ],
+    "fallback": "after 45 seconds, try the backup at 704-555-0288",
+    "notes": []
+  },
+  "non_emergency_routing_rules": {
+    "primary_action": "and send a text to both numbers",
+    "contacts": [
+      "704-555-0192"
+    ],
+    "fallback": "after 45 seconds, try the backup at 704-555-0288",
+    "notes": [
+      " number, the property address, and a description of the emergency",
+      "with details"
+    ]
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 30,
+    "max_retries": null,
+    "failure_action": "after 30 seconds, take a message"
+  },
+  "questions_or_unknowns": [],
+  "_metadata": {
+    "version": "v2",
+    "source_file": "onboarding_patriot_fire.txt",
+    "account_id": "acct_patriotfireprotectio_76ff1f",
+    "generated_at": "2026-03-03T21:53:46.120906",
+    "pipeline": "clara-ai-pipeline",
+    "pipeline_version": "1.0.0"
+  }
+}

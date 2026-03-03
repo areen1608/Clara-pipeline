@@ -1,0 +1,35 @@
+Agent: Thank you for calling, this is Clara. How can I help you today?
+
+Client: Hi there, I'm James with Guardian Alarm Systems. We're a security company out of Atlanta, Georgia.
+
+Agent: Hello James! Tell me about Guardian Alarm Systems.
+
+Client: We install and monitor burglar alarms, fire alarms, and CCTV systems. We do both residential and commercial, but probably 70% commercial. We also do fire alarm inspections.
+
+Agent: What's driving your interest in an AI answering service?
+
+Client: Our monitoring center handles the alarm signals, but we get a ton of calls from customers — false alarm reports, people wanting to add or change services, technician scheduling, and actual alarm events that need immediate dispatch. We need a better front-end to sort these calls.
+
+Agent: I see. So categorization and routing is key. What types of calls need immediate escalation?
+
+Client: Any active alarm event — if someone calls saying their alarm is going off, whether fire or burglary, that needs to go to our dispatch immediately. Also if a fire alarm panel is showing trouble or a supervisory signal, that's urgent too.
+
+Agent: And for routine calls like scheduling or service changes?
+
+Client: Those can be collected as messages during business hours. We're open Monday through Saturday, 8 AM to 6 PM Eastern. We have a half day on Saturday, 8 AM to noon actually.
+
+Agent: Good to know about Saturday. What's the best number for emergency dispatch?
+
+Client: Our dispatch center is at 404-555-0321. They're 24/7.
+
+Agent: And if a transfer to dispatch doesn't connect?
+
+Client: That shouldn't really happen since they're 24/7, but if it does, just tell the caller to stay on the line and try again. If it fails twice, take their info and tell them dispatch will call back within 15 minutes.
+
+Agent: Understood. Anything else about how you'd like calls handled?
+
+Client: Yes — one thing. If someone calls about a false alarm, make sure to collect their permit number if they have one. Some cities fine for false alarms and the permit number helps us handle that.
+
+Agent: Good detail. I think we have a solid understanding. Thanks for your time, James.
+
+Client: Thank you. Looking forward to it.

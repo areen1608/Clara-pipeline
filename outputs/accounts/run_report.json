@@ -1,0 +1,23 @@
+{
+  "run_timestamp": "2026-03-03T21:53:45.804419",
+  "elapsed_seconds": 0.39,
+  "input_directory": "D:\\New folder\\clara-pipeline\\sample_data",
+  "pipeline_a": {
+    "total": 5,
+    "success": 5,
+    "failed": 0,
+    "accounts": [
+      "acct_evergreenfacilityser_bb06ea",
+      "acct_guardianalarmsystems_867baf",
+      "acct_pacificelectricservi_c60d6b",
+      "acct_patriotfireprotectio_76ff1f",
+      "acct_summitmechanicalserv_21f995"
+    ]
+  },
+  "pipeline_b": {
+    "total": 5,
+    "success": 5,
+    "failed": 0,
+    "total_changes": 45
+  }
+}

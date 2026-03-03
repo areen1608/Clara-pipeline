@@ -1,0 +1,66 @@
+{
+  "company_name": "Unknown Company",
+  "office_address": "2250 Blake Street, Denver, CO 80205",
+  "after_hours_flow_summary": "collect the info",
+  "office_hours_flow_summary": "if nobody picks up, or after hours just collect the info",
+  "notes": "Extracted from onboarding call transcript via rule-based parser.",
+  "account_id": "acct_summitmechanicalserv_21f995",
+  "business_hours": {
+    "days": "Monday - Friday",
+    "start": "7:00 AM",
+    "end": "6:00 PM",
+    "timezone": "US/Mountain"
+  },
+  "services_supported": [
+    "alarm",
+    "hvac",
+    "plumbing",
+    "maintenance"
+  ],
+  "emergency_definition": [
+    "gas leak",
+    "carbon monoxide",
+    "no heat",
+    "burst pipe",
+    "flood"
+  ],
+  "integration_constraints": [
+    "want your system creating jobs directly in ServiceTrade",
+    "for dispatching and job tracking",
+    " We've had bad experiences with automated entries messing up our schedule",
+    "create jobs automatically in ServiceTrade. Still applies?",
+    "constraint — never create jobs automatically in ServiceTrade",
+    "create jobs automatically in ServiceTrade"
+  ],
+  "emergency_routing_rules": {
+    "primary_action": null,
+    "contacts": [],
+    "fallback": "\" to that list",
+    "notes": []
+  },
+  "non_emergency_routing_rules": {
+    "primary_action": "and text the number you tried plus our general manager at 303-555-0800",
+    "contacts": [],
+    "fallback": "\" to that list",
+    "notes": [
+      "during office hours if nobody picks up, or after hours just collect the info"
+    ]
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 30,
+    "max_retries": null,
+    "failure_action": "or after hours just collect the info"
+  },
+  "questions_or_unknowns": [
+    "Company name still undetermined",
+    "Emergency routing still not defined"
+  ],
+  "_metadata": {
+    "version": "v2",
+    "source_file": "onboarding_summit_mechanical.txt",
+    "account_id": "acct_summitmechanicalserv_21f995",
+    "generated_at": "2026-03-03T21:53:46.188686",
+    "pipeline": "clara-ai-pipeline",
+    "pipeline_version": "1.0.0"
+  }
+}

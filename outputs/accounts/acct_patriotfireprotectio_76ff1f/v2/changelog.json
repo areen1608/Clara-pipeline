@@ -1,0 +1,99 @@
+{
+  "account_id": "acct_patriotfireprotectio_76ff1f",
+  "company_name": "Patriot Fire Protection",
+  "timestamp": "2026-03-03T21:53:46.121862",
+  "transition": "v1 -> v2",
+  "total_changes": 10,
+  "changes": [
+    {
+      "field": "after_hours_flow_summary",
+      "change_type": "modified",
+      "old_value": "Take caller information and follow up next business day",
+      "new_value": "a message with details",
+      "reason": "Business hours confirmed/updated during onboarding"
+    },
+    {
+      "field": "call_transfer_rules.failure_action",
+      "change_type": "modified",
+      "old_value": null,
+      "new_value": "after 30 seconds, take a message",
+      "reason": "Previously unknown, now confirmed during onboarding"
+    },
+    {
+      "field": "emergency_definition",
+      "change_type": "modified",
+      "old_value": [
+        "sprinkler leak",
+        "fire alarm",
+        "alarm going off",
+        "water damage",
+        "fire",
+        "someone reports water damage from a sprinkler system"
+      ],
+      "new_value": [
+        "sprinkler leak",
+        "fire alarm",
+        "alarm going off",
+        "water damage",
+        "fire",
+        "someone reports water damage from a sprinkler system",
+        "smoke",
+        "that"
+      ],
+      "reason": "Updated with confirmed information from onboarding"
+    },
+    {
+      "field": "emergency_routing_rules.fallback",
+      "change_type": "modified",
+      "old_value": null,
+      "new_value": "after 45 seconds, try the backup at 704-555-0288",
+      "reason": "Previously unknown, now confirmed during onboarding"
+    },
+    {
+      "field": "non_emergency_routing_rules.fallback",
+      "change_type": "modified",
+      "old_value": null,
+      "new_value": "after 45 seconds, try the backup at 704-555-0288",
+      "reason": "Previously unknown, now confirmed during onboarding"
+    },
+    {
+      "field": "non_emergency_routing_rules.primary_action",
+      "change_type": "modified",
+      "old_value": null,
+      "new_value": "and send a text to both numbers",
+      "reason": "Previously unknown, now confirmed during onboarding"
+    },
+    {
+      "field": "notes",
+      "change_type": "modified",
+      "old_value": "Extracted from demo call transcript via rule-based parser.",
+      "new_value": "Extracted from onboarding call transcript via rule-based parser.",
+      "reason": "Updated based on new information"
+    },
+    {
+      "field": "office_address",
+      "change_type": "modified",
+      "old_value": null,
+      "new_value": "540 Dowd Street, Charlotte, NC 28208",
+      "reason": "Previously unknown, now confirmed during onboarding"
+    },
+    {
+      "field": "office_hours_flow_summary",
+      "change_type": "modified",
+      "old_value": "Transfer to office line; if no answer, take a message",
+      "new_value": "our main line at 704-555-0100",
+      "reason": "Business hours confirmed/updated during onboarding"
+    },
+    {
+      "field": "questions_or_unknowns",
+      "change_type": "modified",
+      "old_value": [
+        "Emergency routing/escalation path not specified",
+        "Office address not provided",
+        "Transfer timeout not explicitly stated (using 30s default)"
+      ],
+      "new_value": [],
+      "reason": "Updated with confirmed information from onboarding"
+    }
+  ]
+}

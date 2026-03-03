@@ -1,0 +1,37 @@
+Agent: Lisa, thank you for joining us for the onboarding. Let me confirm your details for Pacific Electric Services.
+
+Client: Of course, happy to be here.
+
+Agent: Business hours — Monday through Friday, 8 AM to 5 PM Pacific time. Correct?
+
+Client: Yes, but I want to mention that we're considering adding Saturday hours starting next quarter. For now, keep it Monday through Friday.
+
+Agent: Noted. Your address is 918 NW Everett Street, Portland, OR 97209. Confirmed?
+
+Client: That's right.
+
+Agent: Emergency definitions — power outages at commercial buildings, electrical fires or burning smells, exposed wiring, and generator failures during power outages. Anything to add?
+
+Client: Yes, add "electrical panel failure" and "arc flash or electrical short circuit." Those are definitely emergencies. Also, if a customer reports flickering lights in a commercial building, treat that as urgent — not emergency level, but it should be flagged for same-day response during business hours.
+
+Agent: Good distinction. For emergency routing, we have the pager at 503-555-0756 first, then owner Dave at 503-555-0199 if no answer after 60 seconds. Still correct?
+
+Client: The pager number has changed to 503-555-0760. Dave's number is the same. And actually, we hired a dispatcher — her name is Maria. Try her first at 503-555-0445 before the pager. So the order is: Maria first, pager second, Dave third. Each one gets 45 seconds before trying the next.
+
+Agent: Three-tier escalation. Got it. And if all three don't answer?
+
+Client: Take a message; text all three numbers with the caller's details. Tell the caller we'll have someone respond within 30 minutes. For truly life-threatening situations like an arc flash, also tell them to call 911 immediately.
+
+Agent: For non-emergency calls, still just take a message?
+
+Client: Yes, but add one thing — always ask for the job site address separately from their office address. Our techs need to know exactly where to go, and sometimes the caller's address is different from the job site.
+
+Agent: Makes sense. Any software or integration notes?
+
+Client: We actually just started using Jobber for scheduling and invoicing. Same thing as before — don't create anything automatically. Just collect the info. But it would be nice if the message format included the job site address, caller name, callback number, and a brief description. That makes it easy for us to copy into Jobber.
+
+Agent: We'll structure the messages that way. Anything else?
+
+Client: No, that's everything. Thank you!
+
+Agent: Thank you, Lisa. Your agent will be live soon.

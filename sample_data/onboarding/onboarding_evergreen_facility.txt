@@ -1,0 +1,39 @@
+Agent: Tom, let's finalize the setup for Evergreen Facility Services. I have your info from the demo — let me verify everything.
+
+Client: Sure thing.
+
+Agent: You're a 24/7 operation, but office staff is Monday through Friday, 6 AM to 4:30 PM Pacific. Correct?
+
+Client: Yes, that's accurate. But I want to be clear — even though we're 24/7, the nature of calls changes significantly after office hours. After 4:30 PM, really only emergency calls should be routed to dispatch. Everything else should be collected as a work order for the next business day.
+
+Agent: Makes sense. Your emergencies include flooding, gas leaks, elevator entrapment, no heat below freezing, power outages, and fire-related issues. Anything to add?
+
+Client: Add "sewage overflow" and "roof leak causing interior damage." Also, here's an important nuance — if a tenant calls about no hot water, that's NOT an emergency. It's a regular maintenance request. But if it's affecting a medical facility or a restaurant, then it IS an emergency because of health code implications.
+
+Agent: That's a great contextual rule. For dispatch, the number is 206-555-0438. Still correct?
+
+Client: Yes. And I want to add a second contact — our operations manager Rachel at 206-555-0512. After 10 PM, calls should go to Rachel instead of the main dispatch. She handles the overnight crew. The dispatch line is only staffed until 10 PM.
+
+Agent: Got it. Transfer timeout — 30 seconds, then take a message, mark urgent, and text the number. Still good?
+
+Client: Let's change the timeout to 20 seconds. We want faster response times. If the first attempt fails, try once more. If both fail, take a message OR offer to text the details to the dispatch number — whichever the caller prefers.
+
+Agent: And for capturing calls, you mentioned the importance of building name and address.
+
+Client: Absolutely critical. Every call must capture: building name, building address, suite or floor number if applicable, caller name, callback number, and description. If the caller is a tenant, also capture the property management company name if they know it.
+
+Agent: Do you have an office address for your records?
+
+Client: 4701 Aurora Avenue N, Seattle, WA 98103.
+
+Agent: Any integration constraints?
+
+Client: No automatic entries into any system. We're migrating to BuildingEngines next month, but that doesn't change anything — we still want manual entry. Also, never share one building's issues with another tenant or property manager. Strict confidentiality between properties.
+
+Agent: Understood — data isolation between properties. Anything else?
+
+Client: One more thing — our holiday schedule. We observe all federal holidays. On holidays, treat everything as after-hours protocol, even if it falls on a weekday. The holiday list is: New Year's, MLK Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and the day after, Christmas Eve, and Christmas Day.
+
+Agent: That's very thorough. Thanks for the detail, Tom.
+
+Client: Thanks! Looking forward to going live.

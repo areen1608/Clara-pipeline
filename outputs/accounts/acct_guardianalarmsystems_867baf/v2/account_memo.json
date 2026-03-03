@@ -1,0 +1,60 @@
+{
+  "company_name": "Guardian Alarm Systems",
+  "office_address": null,
+  "after_hours_flow_summary": "Take caller information and follow up next business day",
+  "office_hours_flow_summary": "our dispatch",
+  "notes": "Extracted from onboarding call transcript via rule-based parser.",
+  "account_id": "acct_guardianalarmsystems_867baf",
+  "business_hours": {
+    "days": "Monday - Friday",
+    "start": "8:00 AM",
+    "end": "6:00 PM",
+    "timezone": "US/Eastern"
+  },
+  "services_supported": [
+    "fire_protection",
+    "alarm",
+    "electrical",
+    "hvac",
+    "inspection"
+  ],
+  "emergency_definition": [
+    "fire alarm",
+    "fire",
+    "that"
+  ],
+  "integration_constraints": [
+    "create anything in either system automatically"
+  ],
+  "emergency_routing_rules": {
+    "primary_action": null,
+    "contacts": [],
+    "fallback": "number — 404-555-0322",
+    "notes": []
+  },
+  "non_emergency_routing_rules": {
+    "primary_action": "and also email dispatch@guardianalarm",
+    "contacts": [],
+    "fallback": "number — 404-555-0322",
+    "notes": [
+      "and tell them dispatch will call back within 15 minutes"
+    ]
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 30,
+    "max_retries": null,
+    "failure_action": null
+  },
+  "questions_or_unknowns": [
+    "Emergency routing still not defined",
+    "Office address not provided"
+  ],
+  "_metadata": {
+    "version": "v2",
+    "source_file": "onboarding_guardian_alarm.txt",
+    "account_id": "acct_guardianalarmsystems_867baf",
+    "generated_at": "2026-03-03T21:53:46.003320",
+    "pipeline": "clara-ai-pipeline",
+    "pipeline_version": "1.0.0"
+  }
+}

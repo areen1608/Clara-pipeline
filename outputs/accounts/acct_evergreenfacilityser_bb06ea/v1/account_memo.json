@@ -1,0 +1,58 @@
+{
+  "account_id": "acct_evergreenfacilityser_bb06ea",
+  "company_name": "Evergreen Facility Services",
+  "business_hours": {
+    "days": "Monday - Friday",
+    "start": "6:00 AM",
+    "end": "4:30 PM",
+    "timezone": "US/Pacific"
+  },
+  "office_address": null,
+  "services_supported": [
+    "electrical",
+    "hvac",
+    "plumbing",
+    "maintenance"
+  ],
+  "emergency_definition": [
+    "gas leak",
+    "no heat",
+    "power outage",
+    "life safety",
+    "fire",
+    "flood"
+  ],
+  "emergency_routing_rules": {
+    "primary_action": "our dispatch at 206-555-0438",
+    "contacts": [],
+    "fallback": null,
+    "notes": []
+  },
+  "non_emergency_routing_rules": {
+    "primary_action": "and mark it as urgent",
+    "contacts": [],
+    "fallback": null,
+    "notes": []
+  },
+  "call_transfer_rules": {
+    "timeout_seconds": 30,
+    "max_retries": null,
+    "failure_action": null
+  },
+  "integration_constraints": [],
+  "after_hours_flow_summary": "Take caller information and follow up next business day",
+  "office_hours_flow_summary": "Transfer to office line; if no answer, take a message",
+  "questions_or_unknowns": [
+    "Office address not provided",
+    "Transfer timeout not explicitly stated (using 30s default)"
+  ],
+  "notes": "Extracted from demo call transcript via rule-based parser.",
+  "_metadata": {
+    "version": "v1",
+    "source_file": "demo_evergreen_facility.txt",
+    "account_id": "acct_evergreenfacilityser_bb06ea",
+    "generated_at": "2026-03-03T21:53:45.830343",
+    "pipeline": "clara-ai-pipeline",
+    "pipeline_version": "1.0.0"
+  }
+}

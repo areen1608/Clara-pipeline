@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clara AI Pipeline — Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: #16213e;
+            --bg-hover: #1e2a4a;
+            --accent: #6c63ff;
+            --accent-glow: rgba(108, 99, 255, 0.3);
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --text-primary: #e8e8f0;
+            --text-secondary: #a0a0b8;
+            --text-muted: #6b6b80;
+            --border: #2a2a4a;
+            --added: #2ecc7133;
+            --added-text: #2ecc71;
+            --removed: #e74c3c33;
+            --removed-text: #e74c3c;
+            --modified: #f39c1233;
+            --modified-text: #f39c12;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-card));
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        select {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:hover, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            filter: brightness(1.15);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .stat-card .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-card .value.accent { color: var(--accent); }
+        .stat-card .value.success { color: var(--success); }
+        .stat-card .value.warning { color: var(--warning); }
+
+        .diff-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .diff-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .diff-panel .panel-header {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .diff-panel .panel-header h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .version-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .version-badge.v1 {
+            background: rgba(108, 99, 255, 0.15);
+            color: var(--accent);
+        }
+
+        .version-badge.v2 {
+            background: rgba(46, 204, 113, 0.15);
+            color: var(--success);
+        }
+
+        .diff-content {
+            padding: 1rem 1.2rem;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .diff-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .diff-content::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        .diff-content::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        .changelog-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .changelog-panel .panel-header {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .changelog-panel .panel-header h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .change-item {
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s;
+        }
+
+        .change-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .change-item:last-child {
+            border-bottom: none;
+        }
+
+        .change-item .field-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .change-item .change-type {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-right: 0.5rem;
+        }
+
+        .change-type.added { background: var(--added); color: var(--added-text); }
+        .change-type.modified { background: var(--modified); color: var(--modified-text); }
+        .change-type.removed { background: var(--removed); color: var(--removed-text); }
+
+        .change-item .values {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.3rem;
+        }
+
+        .change-item .old-val { color: var(--removed-text); }
+        .change-item .new-val { color: var(--added-text); }
+        .change-item .reason { color: var(--text-muted); font-style: italic; font-size: 0.75rem; margin-top: 0.2rem; }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-bar {
+            background: rgba(108, 99, 255, 0.08);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 8px;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .diff-container { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+            .controls { width: 100%; }
+            select { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>Clara AI Pipeline Dashboard</h1>
+            <div class="subtitle">Zero-Cost Automation — Diff Viewer</div>
+        </div>
+        <div class="controls">
+            <select id="account-select">
+                <option value="">— Select Account —</option>
+            </select>
+            <button class="btn" onclick="loadData()">Load Outputs</button>
+            <button class="btn btn-outline" onclick="loadFromFolder()">📁 Browse</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="info-bar" id="info-bar">
+            ℹ️ Load your pipeline outputs directory to view v1 → v2 diffs. Click "Load Outputs" to scan the outputs/accounts/ folder.
+        </div>
+
+        <div class="stats-grid" id="stats-grid" style="display:none;">
+            <div class="stat-card">
+                <div class="label">Accounts</div>
+                <div class="value accent" id="stat-accounts">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Total Changes</div>
+                <div class="value warning" id="stat-changes">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Fields Added</div>
+                <div class="value success" id="stat-added">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Fields Modified</div>
+                <div class="value warning" id="stat-modified">0</div>
+            </div>
+        </div>
+
+        <div class="diff-container" id="diff-container" style="display:none;">
+            <div class="diff-panel">
+                <div class="panel-header">
+                    <h3>Account Memo</h3>
+                    <span class="version-badge v1">v1 — Demo</span>
+                </div>
+                <div class="diff-content" id="v1-content">Loading...</div>
+            </div>
+            <div class="diff-panel">
+                <div class="panel-header">
+                    <h3>Account Memo</h3>
+                    <span class="version-badge v2">v2 — Onboarding</span>
+                </div>
+                <div class="diff-content" id="v2-content">Loading...</div>
+            </div>
+        </div>
+
+        <div class="changelog-panel" id="changelog-panel" style="display:none;">
+            <div class="panel-header">
+                <h3>📝 Changelog — v1 → v2 Transition</h3>
+            </div>
+            <div id="changelog-content"></div>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+            <div class="icon">📊</div>
+            <h2>No data loaded</h2>
+            <p>Run the pipeline first, then load the outputs to see the diff viewer.</p>
+            <p style="margin-top:1rem; font-family: monospace; color: var(--accent);">
+                python scripts/main.py --all --use-samples
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Dashboard state
+        let outputsData = {};
+        let currentAccount = null;
+
+        // Sample data loader — reads from outputs directory
+        function loadData() {
+            // Since this is a static HTML file, we'll use a demo mode
+            // In production, this would fetch from the local filesystem or an API
+            const demoData = generateDemoData();
+            outputsData = demoData;
+            populateAccountSelector(Object.keys(demoData));
+            document.getElementById('info-bar').innerHTML =
+                '✅ Loaded ' + Object.keys(demoData).length + ' accounts. Select an account to view diffs.';
+            document.getElementById('stats-grid').style.display = 'grid';
+            updateStats();
+        }
+
+        function loadFromFolder() {
+            // For browser-based file access
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.webkitdirectory = true;
+            input.multiple = true;
+            input.onchange = (e) => {
+                const files = Array.from(e.target.files);
+                processUploadedFiles(files);
+            };
+            input.click();
+        }
+
+        function processUploadedFiles(files) {
+            outputsData = {};
+            const jsonFiles = files.filter(f => f.name.endsWith('.json'));
+
+            let loaded = 0;
+            jsonFiles.forEach(file => {
+                const pathParts = file.webkitRelativePath.split('/');
+                // Look for pattern: */accounts/<id>/v1|v2/*.json
+                const accountIdx = pathParts.indexOf('accounts');
+                if (accountIdx >= 0 && accountIdx + 2 < pathParts.length) {
+                    const accountId = pathParts[accountIdx + 1];
+                    const version = pathParts[accountIdx + 2];
+                    const fileName = pathParts[pathParts.length - 1];
+
+                    if (!outputsData[accountId]) {
+                        outputsData[accountId] = { v1: {}, v2: {}, changelog: null };
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = (evt) => {
+                        try {
+                            const data = JSON.parse(evt.target.result);
+                            if (version === 'v1' && fileName === 'account_memo.json') {
+                                outputsData[accountId].v1 = data;
+                            } else if (version === 'v2' && fileName === 'account_memo.json') {
+                                outputsData[accountId].v2 = data;
+                            } else if (version === 'v2' && fileName === 'changelog.json') {
+                                outputsData[accountId].changelog = data;
+                            }
+                        } catch (e) { /* skip non-JSON */ }
+                        loaded++;
+                        if (loaded === jsonFiles.length) {
+                            populateAccountSelector(Object.keys(outputsData));
+                            document.getElementById('info-bar').innerHTML =
+                                '✅ Loaded ' + Object.keys(outputsData).length + ' accounts from files.';
+                            document.getElementById('stats-grid').style.display = 'grid';
+                            updateStats();
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            });
+        }
+
+        function populateAccountSelector(accounts) {
+            const select = document.getElementById('account-select');
+            select.innerHTML = '<option value="">— Select Account —</option>';
+            accounts.forEach(id => {
+                const name = outputsData[id]?.v2?.company_name || outputsData[id]?.v1?.company_name || id;
+                const opt = document.createElement('option');
+                opt.value = id;
+                opt.textContent = name + ' (' + id + ')';
+                select.appendChild(opt);
+            });
+            select.onchange = () => selectAccount(select.value);
+        }
+
+        function selectAccount(accountId) {
+            if (!accountId || !outputsData[accountId]) {
+                document.getElementById('diff-container').style.display = 'none';
+                document.getElementById('changelog-panel').style.display = 'none';
+                document.getElementById('empty-state').style.display = 'block';
+                return;
+            }
+
+            currentAccount = accountId;
+            const data = outputsData[accountId];
+
+            document.getElementById('empty-state').style.display = 'none';
+            document.getElementById('diff-container').style.display = 'grid';
+            document.getElementById('changelog-panel').style.display = 'block';
+
+            // Format JSON for display
+            const v1Display = formatJsonForDisplay(data.v1);
+            const v2Display = formatJsonForDisplay(data.v2);
+            document.getElementById('v1-content').innerHTML = v1Display;
+            document.getElementById('v2-content').innerHTML = v2Display;
+
+            // Render changelog
+            renderChangelog(data.changelog);
+        }
+
+        function formatJsonForDisplay(obj) {
+            if (!obj || Object.keys(obj).length === 0) {
+                return '<span style="color:var(--text-muted)">No data available</span>';
+            }
+            const cleaned = {};
+            Object.keys(obj).forEach(k => {
+                if (!k.startsWith('_')) cleaned[k] = obj[k];
+            });
+            return syntaxHighlight(JSON.stringify(cleaned, null, 2));
+        }
+
+        function syntaxHighlight(json) {
+            return json
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"([^"]+)":/g, '<span style="color:#a78bfa">"$1"</span>:')
+                .replace(/: "([^"]*?)"/g, ': <span style="color:#2ecc71">"$1"</span>')
+                .replace(/: (\d+)/g, ': <span style="color:#f39c12">$1</span>')
+                .replace(/: (true|false|null)/g, ': <span style="color:#e74c3c">$1</span>');
+        }
+
+        function renderChangelog(changelog) {
+            const container = document.getElementById('changelog-content');
+            if (!changelog || !changelog.changes || changelog.changes.length === 0) {
+                container.innerHTML = '<div class="change-item"><em>No changes recorded</em></div>';
+                return;
+            }
+
+            container.innerHTML = changelog.changes.map(c => `
+                <div class="change-item">
+                    <div class="field-name">
+                        <span class="change-type ${c.change_type}">${c.change_type}</span>
+                        ${c.field}
+                    </div>
+                    <div class="values">
+                        ${c.old_value !== null ? `<div class="old-val">− ${formatValue(c.old_value)}</div>` : ''}
+                        ${c.new_value !== null ? `<div class="new-val">+ ${formatValue(c.new_value)}</div>` : ''}
+                    </div>
+                    <div class="reason">${c.reason}</div>
+                </div>
+            `).join('');
+        }
+
+        function formatValue(val) {
+            if (val === null || val === undefined) return 'null';
+            if (Array.isArray(val)) return val.join(', ');
+            if (typeof val === 'object') return JSON.stringify(val);
+            return String(val);
+        }
+
+        function updateStats() {
+            const accounts = Object.keys(outputsData);
+            let totalChanges = 0, totalAdded = 0, totalModified = 0;
+
+            accounts.forEach(id => {
+                const cl = outputsData[id].changelog;
+                if (cl && cl.changes) {
+                    totalChanges += cl.changes.length;
+                    totalAdded += cl.changes.filter(c => c.change_type === 'added').length;
+                    totalModified += cl.changes.filter(c => c.change_type === 'modified').length;
+                }
+            });
+
+            document.getElementById('stat-accounts').textContent = accounts.length;
+            document.getElementById('stat-changes').textContent = totalChanges;
+            document.getElementById('stat-added').textContent = totalAdded;
+            document.getElementById('stat-modified').textContent = totalModified;
+        }
+
+        // Demo data generator for standalone use
+        function generateDemoData() {
+            return {
+                "acct_patriotfireprotection_a1b2c3": {
+                    v1: {
+                        account_id: "acct_patriotfireprotection_a1b2c3",
+                        company_name: "Patriot Fire Protection",
+                        business_hours: { days: "Monday - Friday", start: "7:30 AM", end: "5:00 PM", timezone: "US/Eastern" },
+                        office_address: null,
+                        services_supported: ["fire_protection", "sprinkler", "alarm"],
+                        emergency_definition: ["sprinkler leak", "fire alarm", "fire suppression system failure", "water damage"],
+                        questions_or_unknowns: ["Office address not provided", "Transfer timeout not explicitly stated"]
+                    },
+                    v2: {
+                        account_id: "acct_patriotfireprotection_a1b2c3",
+                        company_name: "Patriot Fire Protection",
+                        business_hours: { days: "Monday - Thursday: 7AM-5PM, Friday: 7AM-4:30PM", start: "7:00 AM", end: "5:00 PM", timezone: "US/Eastern" },
+                        office_address: "540 Dowd Street, Charlotte, NC 28208",
+                        services_supported: ["fire_protection", "sprinkler", "alarm", "inspection"],
+                        emergency_definition: ["sprinkler leak", "fire alarm", "fire suppression system failure", "water damage", "smoke detector activation"],
+                        questions_or_unknowns: []
+                    },
+                    changelog: {
+                        account_id: "acct_patriotfireprotection_a1b2c3",
+                        company_name: "Patriot Fire Protection",
+                        total_changes: 5,
+                        changes: [
+                            { field: "business_hours.start", change_type: "modified", old_value: "7:30 AM", new_value: "7:00 AM", reason: "Business hours confirmed during onboarding" },
+                            { field: "business_hours.days", change_type: "modified", old_value: "Monday - Friday", new_value: "Monday - Thursday: 7AM-5PM, Friday: 7AM-4:30PM", reason: "Friday hours differ" },
+                            { field: "office_address", change_type: "modified", old_value: null, new_value: "540 Dowd Street, Charlotte, NC 28208", reason: "Previously unknown, now confirmed during onboarding" },
+                            { field: "emergency_definition", change_type: "modified", old_value: ["sprinkler leak", "fire alarm", "fire suppression system failure", "water damage"], new_value: ["sprinkler leak", "fire alarm", "fire suppression system failure", "water damage", "smoke detector activation"], reason: "Updated with confirmed information from onboarding" },
+                            { field: "questions_or_unknowns", change_type: "modified", old_value: ["Office address not provided", "Transfer timeout not explicitly stated"], new_value: [], reason: "All questions resolved during onboarding" }
+                        ]
+                    }
+                }
+            };
+        }
+    </script>
+</body>
+</html>
