@@ -1,6 +1,6 @@
-# Changelog: Unknown Company
+# Changelog: Summit Mechanical Services
 **Account ID**: acct_summitmechanicalserv_21f995
-**Date**: 2026-03-03 21:53:46
+**Date**: 2026-03-04 00:04:43
 **Transition**: v1 (demo) -> v2 (onboarding)
 
 ---
@@ -10,9 +10,9 @@
 | Change Type | Count |
 |-------------|-------|
 | Added       | 0 |
-| Modified    | 10 |
+| Modified    | 9 |
 | Removed     | 0 |
-| **Total**   | **10** |
+| **Total**   | **9** |
 
 ## Modified Fields
 
@@ -24,11 +24,6 @@
 ### `call_transfer_rules.failure_action`
 - **Before**: after 45 seconds, take a message
 - **After**: or after hours just collect the info
-- **Reason**: Updated with confirmed information from onboarding
-
-### `company_name`
-- **Before**: Summit Mechanical Services
-- **After**: Unknown Company
 - **Reason**: Updated with confirmed information from onboarding
 
 ### `emergency_routing_rules.fallback`
@@ -63,6 +58,6 @@
 
 ### `questions_or_unknowns`
 - **Before**: Emergency routing/escalation path not specified, Transfer timeout not explicitly stated (using 30s default)
-- **After**: Company name still undetermined, Emergency routing still not defined
+- **After**: Emergency routing still not defined
 - **Reason**: Updated with confirmed information from onboarding
 

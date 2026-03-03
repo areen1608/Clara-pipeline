@@ -1,6 +1,6 @@
 # Changelog: Guardian Alarm Systems
 **Account ID**: acct_guardianalarmsystems_867baf
-**Date**: 2026-03-03 21:53:46
+**Date**: 2026-03-04 00:04:43
 **Transition**: v1 (demo) -> v2 (onboarding)
 
 ---
@@ -10,9 +10,9 @@
 | Change Type | Count |
 |-------------|-------|
 | Added       | 0 |
-| Modified    | 10 |
+| Modified    | 9 |
 | Removed     | 0 |
-| **Total**   | **10** |
+| **Total**   | **9** |
 
 ## Modified Fields
 
@@ -20,11 +20,6 @@
 - **Before**: Monday - Saturday
 - **After**: Monday - Friday
 - **Reason**: Updated with confirmed information from onboarding
-
-### `business_hours.timezone`
-- **Before**: *Not set*
-- **After**: US/Eastern
-- **Reason**: Previously unknown, now confirmed during onboarding
 
 ### `emergency_definition`
 - **Before**: fire alarm, fire
@@ -62,7 +57,7 @@
 - **Reason**: Business hours confirmed/updated during onboarding
 
 ### `questions_or_unknowns`
-- **Before**: Timezone not specified, Emergency routing/escalation path not specified, Office address not provided, Transfer timeout not explicitly stated (using 30s default)
+- **Before**: Emergency routing/escalation path not specified, Office address not provided, Transfer timeout not explicitly stated (using 30s default)
 - **After**: Emergency routing still not defined, Office address not provided
 - **Reason**: Updated with confirmed information from onboarding
 

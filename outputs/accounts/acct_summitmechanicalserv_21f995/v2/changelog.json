@@ -1,9 +1,9 @@
 {
   "account_id": "acct_summitmechanicalserv_21f995",
-  "company_name": "Unknown Company",
-  "timestamp": "2026-03-03T21:53:46.189668",
+  "company_name": "Summit Mechanical Services",
+  "timestamp": "2026-03-04T00:04:43.392225",
   "transition": "v1 -> v2",
-  "total_changes": 10,
+  "total_changes": 9,
   "changes": [
     {
       "field": "after_hours_flow_summary",
@@ -17,13 +17,6 @@
       "change_type": "modified",
       "old_value": "after 45 seconds, take a message",
       "new_value": "or after hours just collect the info",
-      "reason": "Updated with confirmed information from onboarding"
-    },
-    {
-      "field": "company_name",
-      "change_type": "modified",
-      "old_value": "Summit Mechanical Services",
-      "new_value": "Unknown Company",
       "reason": "Updated with confirmed information from onboarding"
     },
     {
@@ -87,7 +80,6 @@
         "Transfer timeout not explicitly stated (using 30s default)"
       ],
       "new_value": [
-        "Company name still undetermined",
         "Emergency routing still not defined"
       ],
       "reason": "Updated with confirmed information from onboarding"

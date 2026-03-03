@@ -50,7 +50,7 @@
     "version": "v1",
     "source_file": "demo_pacific_electric.txt",
     "account_id": "acct_pacificelectricservi_c60d6b",
-    "generated_at": "2026-03-03T21:53:45.863290",
+    "generated_at": "2026-03-04T00:04:43.084825",
     "pipeline": "clara-ai-pipeline",
     "pipeline_version": "1.0.0"
   }

@@ -37,6 +37,8 @@ PATTERNS = {
         r"(?:we(?:\'re| are) (?:in|on))\s+(Eastern|Pacific|Central|Mountain)\s*(?:time|timezone)?",
         r"(Eastern|Pacific|Central|Mountain)\s+(?:time|timezone|tz)",
         r"(?:all\s+)?(Eastern|Pacific|Central|Mountain)\s+time",
+        # bare timezone after time: "6 PM Eastern" / "5:00 PM Pacific"
+        r"\d{1,2}(?::\d{2})?\s*(?:am|pm|AM|PM)\s+(Eastern|Pacific|Central|Mountain)",
     ],
     "transfer_timeout": [
         r"(?:transfer|ring|hold)\s*(?:timeout|time out|for)?\s*(?:is|:)?\s*(\d+)\s*(?:seconds|sec|s|rings)",
@@ -100,9 +102,11 @@ def extract_company_name(text: str) -> Optional[str]:
                     logger.debug(f"Found company name (pass1): {name}")
                     return name
 
-    # Pass 2: Look for "onboarding for/session for CompanyName"
+    # Pass 2: Look for "get/configure CompanyName" or "onboarding for CompanyName"
     pass2_patterns = [
-        r"(?:onboarding\s+(?:for|session\s+for))\s+([A-Z][A-Za-z0-9\s&\-\']+?)(?:\.\s|\.\s*$|,\s|\n)",
+        # "let's get Summit Mechanical Services fully configured"
+        r"(?:let's\s+get|let us\s+get|getting)\s+([A-Z][A-Za-z0-9\s&\-\']+?)\s+(?:fully\s+)?(?:configured|set up|onboarded)",
+        r"(?:onboarding\s+(?:for|session\s+for|call\s+(?:for|with)))\s+([A-Z][A-Za-z0-9\s&\-\']+?)(?:\.\s|\.\s*$|,\s|\n)",
         r"(?:configured\s+for|set\s+up\s+(?:\w+\s+)?for)\s+([A-Z][A-Za-z0-9\s&\-\']+?)(?:\.\s|\.\s*$|,\s|\n)",
     ]
     

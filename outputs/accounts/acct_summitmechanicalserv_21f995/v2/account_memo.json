@@ -1,5 +1,5 @@
 {
-  "company_name": "Unknown Company",
+  "company_name": "Summit Mechanical Services",
   "office_address": "2250 Blake Street, Denver, CO 80205",
   "after_hours_flow_summary": "collect the info",
   "office_hours_flow_summary": "if nobody picks up, or after hours just collect the info",
@@ -52,14 +52,13 @@
     "failure_action": "or after hours just collect the info"
   },
   "questions_or_unknowns": [
-    "Company name still undetermined",
     "Emergency routing still not defined"
   ],
   "_metadata": {
     "version": "v2",
     "source_file": "onboarding_summit_mechanical.txt",
     "account_id": "acct_summitmechanicalserv_21f995",
-    "generated_at": "2026-03-03T21:53:46.188686",
+    "generated_at": "2026-03-04T00:04:43.391252",
     "pipeline": "clara-ai-pipeline",
     "pipeline_version": "1.0.0"
   }

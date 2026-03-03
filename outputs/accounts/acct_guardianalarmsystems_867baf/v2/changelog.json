@@ -1,9 +1,9 @@
 {
   "account_id": "acct_guardianalarmsystems_867baf",
   "company_name": "Guardian Alarm Systems",
-  "timestamp": "2026-03-03T21:53:46.005326",
+  "timestamp": "2026-03-04T00:04:43.296674",
   "transition": "v1 -> v2",
-  "total_changes": 10,
+  "total_changes": 9,
   "changes": [
     {
       "field": "business_hours.days",
@@ -11,13 +11,6 @@
       "old_value": "Monday - Saturday",
       "new_value": "Monday - Friday",
       "reason": "Updated with confirmed information from onboarding"
-    },
-    {
-      "field": "business_hours.timezone",
-      "change_type": "modified",
-      "old_value": null,
-      "new_value": "US/Eastern",
-      "reason": "Previously unknown, now confirmed during onboarding"
     },
     {
       "field": "emergency_definition",
@@ -81,7 +74,6 @@
       "field": "questions_or_unknowns",
       "change_type": "modified",
       "old_value": [
-        "Timezone not specified",
         "Emergency routing/escalation path not specified",
         "Office address not provided",
         "Transfer timeout not explicitly stated (using 30s default)"
