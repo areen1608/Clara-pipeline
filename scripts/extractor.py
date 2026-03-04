@@ -238,11 +238,21 @@ def extract_emergency_definitions(text: str) -> list:
         r"(?:if (?:there(?:\'s| is) )?(?:a )?)(.+?)(?:,?\s*that(?:\'s| is) (?:an )?emergency)",
     ]
 
+    # Stopwords that should never be emergency definitions
+    emergency_stopwords = {
+        "that", "this", "they", "those", "these", "it", "them",
+        "something", "anything", "everything", "someone", "anyone",
+        "also", "just", "only", "very", "really", "here", "there",
+        "urgent", "critical", "emergency", "emergencies", "hazardous", "danger",
+    }
+
     for pattern in emergency_patterns:
         matches = re.findall(pattern, text, re.IGNORECASE | re.MULTILINE)
         for m in matches:
             cleaned = m.strip().strip(".,;")
-            if cleaned and len(cleaned) > 3 and cleaned not in emergencies:
+            if (cleaned and len(cleaned) > 3
+                    and cleaned.lower() not in emergency_stopwords
+                    and cleaned not in emergencies):
                 emergencies.append(cleaned)
 
     logger.debug(f"Found emergency definitions: {emergencies}")

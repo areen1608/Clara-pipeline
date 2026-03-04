@@ -1,6 +1,6 @@
 # Changelog: Patriot Fire Protection
 **Account ID**: acct_patriotfireprotectio_76ff1f
-**Date**: 2026-03-04 00:04:43
+**Date**: 2026-03-04 18:56:24
 **Transition**: v1 (demo) -> v2 (onboarding)
 
 ---
@@ -28,7 +28,7 @@
 
 ### `emergency_definition`
 - **Before**: sprinkler leak, fire alarm, alarm going off, water damage, fire, someone reports water damage from a sprinkler system
-- **After**: sprinkler leak, fire alarm, alarm going off, water damage, fire, someone reports water damage from a sprinkler system, smoke, that
+- **After**: sprinkler leak, fire alarm, alarm going off, water damage, fire, someone reports water damage from a sprinkler system, smoke
 - **Reason**: Updated with confirmed information from onboarding
 
 ### `emergency_routing_rules.fallback`

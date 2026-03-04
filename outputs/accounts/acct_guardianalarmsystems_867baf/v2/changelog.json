@@ -1,29 +1,15 @@
 {
   "account_id": "acct_guardianalarmsystems_867baf",
   "company_name": "Guardian Alarm Systems",
-  "timestamp": "2026-03-04T00:04:43.296674",
+  "timestamp": "2026-03-04T18:56:24.935343",
   "transition": "v1 -> v2",
-  "total_changes": 9,
+  "total_changes": 8,
   "changes": [
     {
       "field": "business_hours.days",
       "change_type": "modified",
       "old_value": "Monday - Saturday",
       "new_value": "Monday - Friday",
-      "reason": "Updated with confirmed information from onboarding"
-    },
-    {
-      "field": "emergency_definition",
-      "change_type": "modified",
-      "old_value": [
-        "fire alarm",
-        "fire"
-      ],
-      "new_value": [
-        "fire alarm",
-        "fire",
-        "that"
-      ],
       "reason": "Updated with confirmed information from onboarding"
     },
     {

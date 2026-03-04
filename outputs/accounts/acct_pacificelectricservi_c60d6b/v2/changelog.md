@@ -1,6 +1,6 @@
 # Changelog: Unknown Company
 **Account ID**: acct_pacificelectricservi_c60d6b
-**Date**: 2026-03-04 00:04:43
+**Date**: 2026-03-04 18:56:24
 **Transition**: v1 (demo) -> v2 (onboarding)
 
 ---
@@ -10,9 +10,9 @@
 | Change Type | Count |
 |-------------|-------|
 | Added       | 0 |
-| Modified    | 9 |
+| Modified    | 8 |
 | Removed     | 0 |
-| **Total**   | **9** |
+| **Total**   | **8** |
 
 ## Modified Fields
 
@@ -24,11 +24,6 @@
 ### `company_name`
 - **Before**: Pacific Electric Services
 - **After**: Unknown Company
-- **Reason**: Updated with confirmed information from onboarding
-
-### `emergency_definition`
-- **Before**: power outage, electrical fire, fire
-- **After**: power outage, electrical fire, fire, that
 - **Reason**: Updated with confirmed information from onboarding
 
 ### `emergency_routing_rules.fallback`

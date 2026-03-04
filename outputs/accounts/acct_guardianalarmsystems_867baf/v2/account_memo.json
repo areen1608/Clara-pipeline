@@ -20,8 +20,7 @@
   ],
   "emergency_definition": [
     "fire alarm",
-    "fire",
-    "that"
+    "fire"
   ],
   "integration_constraints": [
     "create anything in either system automatically"
@@ -53,7 +52,7 @@
     "version": "v2",
     "source_file": "onboarding_guardian_alarm.txt",
     "account_id": "acct_guardianalarmsystems_867baf",
-    "generated_at": "2026-03-04T00:04:43.295674",
+    "generated_at": "2026-03-04T18:56:24.934341",
     "pipeline": "clara-ai-pipeline",
     "pipeline_version": "1.0.0"
   }

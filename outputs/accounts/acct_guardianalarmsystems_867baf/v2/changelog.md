@@ -1,6 +1,6 @@
 # Changelog: Guardian Alarm Systems
 **Account ID**: acct_guardianalarmsystems_867baf
-**Date**: 2026-03-04 00:04:43
+**Date**: 2026-03-04 18:56:24
 **Transition**: v1 (demo) -> v2 (onboarding)
 
 ---
@@ -10,20 +10,15 @@
 | Change Type | Count |
 |-------------|-------|
 | Added       | 0 |
-| Modified    | 9 |
+| Modified    | 8 |
 | Removed     | 0 |
-| **Total**   | **9** |
+| **Total**   | **8** |
 
 ## Modified Fields
 
 ### `business_hours.days`
 - **Before**: Monday - Saturday
 - **After**: Monday - Friday
-- **Reason**: Updated with confirmed information from onboarding
-
-### `emergency_definition`
-- **Before**: fire alarm, fire
-- **After**: fire alarm, fire, that
 - **Reason**: Updated with confirmed information from onboarding
 
 ### `emergency_routing_rules.fallback`
