@@ -1,0 +1,251 @@
+{
+    "name": "Clara AI - Full Pipeline Automation",
+    "nodes": [
+        {
+            "parameters": {
+                "rule": {
+                    "interval": [
+                        {
+                            "field": "minutes",
+                            "minutesInterval": 5
+                        }
+                    ]
+                }
+            },
+            "id": "schedule-1",
+            "name": "Schedule: Check for New Transcripts",
+            "type": "n8n-nodes-base.scheduleTrigger",
+            "typeVersion": 1,
+            "position": [
+                200,
+                300
+            ],
+            "notes": "Polls the inputs/ directory every 5 minutes for new transcript files"
+        },
+        {
+            "parameters": {
+                "functionCode": "// Scan inputs directory for new transcript files\nconst fs = require('fs');\nconst path = require('path');\n\nconst baseDir = $env.PIPELINE_DIR || '/opt/clara-pipeline';\nconst demoDir = path.join(baseDir, 'inputs', 'demo');\nconst onboardingDir = path.join(baseDir, 'inputs', 'onboarding');\n\nconst results = [];\n\n// Scan demo directory\nif (fs.existsSync(demoDir)) {\n  const demoFiles = fs.readdirSync(demoDir).filter(f => f.endsWith('.txt'));\n  for (const file of demoFiles) {\n    results.push({\n      json: {\n        file_path: path.join(demoDir, file),\n        file_name: file,\n        call_type: 'demo',\n        company_key: file.replace('demo_', '').replace('.txt', '')\n      }\n    });\n  }\n}\n\n// Scan onboarding directory\nif (fs.existsSync(onboardingDir)) {\n  const onboardingFiles = fs.readdirSync(onboardingDir).filter(f => f.endsWith('.txt'));\n  for (const file of onboardingFiles) {\n    results.push({\n      json: {\n        file_path: path.join(onboardingDir, file),\n        file_name: file,\n        call_type: 'onboarding',\n        company_key: file.replace('onboarding_', '').replace('.txt', '')\n      }\n    });\n  }\n}\n\nreturn results.length > 0 ? results : [{ json: { status: 'no_new_files' } }];"
+            },
+            "id": "scan-1",
+            "name": "Scan Input Directories",
+            "type": "n8n-nodes-base.function",
+            "typeVersion": 1,
+            "position": [
+                450,
+                300
+            ],
+            "notes": "Reads inputs/demo/ and inputs/onboarding/ for .txt transcript files"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "string": [
+                        {
+                            "value1": "={{$json.call_type}}",
+                            "operation": "isNotEmpty"
+                        }
+                    ]
+                }
+            },
+            "id": "filter-1",
+            "name": "Filter: Has Files?",
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 1,
+            "position": [
+                700,
+                300
+            ],
+            "notes": "Skip processing if no new files found"
+        },
+        {
+            "parameters": {
+                "command": "cd {{$env.PIPELINE_DIR}} && python scripts/main.py --demo --input-dir {{$env.PIPELINE_DIR}}/inputs"
+            },
+            "id": "pipeline-a",
+            "name": "Pipeline A: Extract Demo Data",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                950,
+                200
+            ],
+            "notes": "Runs rule-based extraction on all demo transcripts -> produces v1 account memos and agent specs"
+        },
+        {
+            "parameters": {
+                "command": "cd {{$env.PIPELINE_DIR}} && python scripts/main.py --onboarding --input-dir {{$env.PIPELINE_DIR}}/inputs"
+            },
+            "id": "pipeline-b",
+            "name": "Pipeline B: Merge Onboarding Data",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                1200,
+                200
+            ],
+            "notes": "Merges onboarding data with v1 -> produces v2 agent configs + changelogs"
+        },
+        {
+            "parameters": {
+                "functionCode": "// Read the run report to get pipeline results\nconst fs = require('fs');\nconst path = require('path');\n\nconst baseDir = $env.PIPELINE_DIR || '/opt/clara-pipeline';\nconst reportPath = path.join(baseDir, 'outputs', 'accounts', 'run_report.json');\n\nlet report = {};\nif (fs.existsSync(reportPath)) {\n  report = JSON.parse(fs.readFileSync(reportPath, 'utf8'));\n}\n\nreturn [{\n  json: {\n    status: 'complete',\n    pipeline_a_success: report.pipeline_a?.success || 0,\n    pipeline_a_total: report.pipeline_a?.total || 0,\n    pipeline_b_success: report.pipeline_b?.success || 0,\n    pipeline_b_total: report.pipeline_b?.total || 0,\n    total_changes: report.pipeline_b?.total_changes || 0,\n    accounts: report.pipeline_a?.accounts || [],\n    timestamp: new Date().toISOString()\n  }\n}];"
+            },
+            "id": "report-1",
+            "name": "Read Run Report",
+            "type": "n8n-nodes-base.function",
+            "typeVersion": 1,
+            "position": [
+                1450,
+                200
+            ],
+            "notes": "Reads outputs/accounts/run_report.json and formats results summary"
+        },
+        {
+            "parameters": {
+                "functionCode": "// Read the task tracker for status of all accounts\nconst fs = require('fs');\nconst path = require('path');\n\nconst baseDir = $env.PIPELINE_DIR || '/opt/clara-pipeline';\nconst trackerPath = path.join(baseDir, 'outputs', 'accounts', 'task_tracker.json');\n\nlet tracker = { tasks: [] };\nif (fs.existsSync(trackerPath)) {\n  tracker = JSON.parse(fs.readFileSync(trackerPath, 'utf8'));\n}\n\n// Count tasks by status\nconst statusCounts = {};\nfor (const task of tracker.tasks) {\n  statusCounts[task.status] = (statusCounts[task.status] || 0) + 1;\n}\n\nreturn [{\n  json: {\n    tracker_name: tracker.tracker_name,\n    total_tasks: tracker.tasks.length,\n    status_breakdown: statusCounts,\n    needs_review: tracker.tasks.filter(t => t.status === 'needs_review').map(t => t.account_id),\n    timestamp: new Date().toISOString()\n  }\n}];"
+            },
+            "id": "tracker-1",
+            "name": "Check Task Tracker",
+            "type": "n8n-nodes-base.function",
+            "typeVersion": 1,
+            "position": [
+                1450,
+                400
+            ],
+            "notes": "Reads task_tracker.json and summarizes account review status"
+        },
+        {
+            "parameters": {
+                "functionCode": "// Merge pipeline report and task tracker into final summary\nconst report = $('Read Run Report').first().json;\nconst tracker = $('Check Task Tracker').first().json;\n\nreturn [{\n  json: {\n    pipeline_run: {\n      demo_processed: `${report.pipeline_a_success}/${report.pipeline_a_total}`,\n      onboarding_processed: `${report.pipeline_b_success}/${report.pipeline_b_total}`,\n      total_v1_to_v2_changes: report.total_changes,\n      accounts: report.accounts\n    },\n    task_status: {\n      total_tasks: tracker.total_tasks,\n      needs_review: tracker.needs_review,\n      breakdown: tracker.status_breakdown\n    },\n    run_timestamp: report.timestamp,\n    next_action: tracker.needs_review.length > 0 \n      ? `${tracker.needs_review.length} accounts need human review`\n      : 'All accounts processed - no review needed'\n  }\n}];"
+            },
+            "id": "merge-1",
+            "name": "Build Final Summary",
+            "type": "n8n-nodes-base.function",
+            "typeVersion": 1,
+            "position": [
+                1700,
+                300
+            ],
+            "notes": "Combines pipeline results + task tracker into a single actionable summary"
+        },
+        {
+            "parameters": {
+                "command": "cd {{$env.PIPELINE_DIR}} && python scripts/main.py --all --input-dir {{$env.PIPELINE_DIR}}/inputs"
+            },
+            "id": "full-pipeline",
+            "name": "Full Pipeline: Demo + Onboarding",
+            "type": "n8n-nodes-base.executeCommand",
+            "typeVersion": 1,
+            "position": [
+                950,
+                400
+            ],
+            "notes": "Alternative: runs both Pipeline A and B in a single command (--all flag)"
+        }
+    ],
+    "connections": {
+        "Schedule: Check for New Transcripts": {
+            "main": [
+                [
+                    {
+                        "node": "Scan Input Directories",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Scan Input Directories": {
+            "main": [
+                [
+                    {
+                        "node": "Filter: Has Files?",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Filter: Has Files?": {
+            "main": [
+                [
+                    {
+                        "node": "Pipeline A: Extract Demo Data",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                []
+            ]
+        },
+        "Pipeline A: Extract Demo Data": {
+            "main": [
+                [
+                    {
+                        "node": "Pipeline B: Merge Onboarding Data",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Pipeline B: Merge Onboarding Data": {
+            "main": [
+                [
+                    {
+                        "node": "Read Run Report",
+                        "type": "main",
+                        "index": 0
+                    },
+                    {
+                        "node": "Check Task Tracker",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Read Run Report": {
+            "main": [
+                [
+                    {
+                        "node": "Build Final Summary",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Check Task Tracker": {
+            "main": [
+                [
+                    {
+                        "node": "Build Final Summary",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1",
+        "timezone": "America/New_York"
+    },
+    "meta": {
+        "instanceId": "clara-pipeline-local"
+    },
+    "tags": [
+        {
+            "name": "clara-ai"
+        },
+        {
+            "name": "automation"
+        },
+        {
+            "name": "onboarding"
+        },
+        {
+            "name": "pipeline"
+        }
+    ]
+}
